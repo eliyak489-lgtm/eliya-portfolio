@@ -102,7 +102,7 @@ export const projects: Project[] = [
 
   { slug: 'extreme-winter-georgia', title: 'Extreme Winter Journey', category: 'travel', category4: 'travel-films', tag: 'Travel Film',
     description: 'A Short Travel film for a Travel Agency', youtubeId: 'PR7lMcs9gxY',
-    thumbnail: '/thumbnails/Georgia Short-film.webp', alt: 'Georgia', selected: true,
+    thumbnail: '/thumbnails/georgia-extreme-winter.webp', alt: 'Georgia', selected: true,
     client: 'Motorace', location: 'Georgia' },
 
   { slug: 'where-silence-speaks-mongolia', title: 'Where Silence Speaks', category: 'travel', category4: 'travel-films', tag: 'Travel Film',

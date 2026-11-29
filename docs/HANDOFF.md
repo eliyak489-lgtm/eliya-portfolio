@@ -87,8 +87,8 @@ of any task that changes them.
   - Titles cleaned 2026-11-29 (Eliya approved): "Where Silence Speaks", "Extreme Winter
     Journey", "5 Days Across Europe". Mongolia uses Eliya's own frame
     (`thumbnails/mongolia-where-silence-speaks.webp`; the old `.jpeg` is unreferenced).
-    Georgia still has the YouTube frame with burned-in text: the frame Eliya sent looked
-    like the Europe shoot, so it's waiting for confirmation.
+    Georgia uses Eliya's own frame too (`thumbnails/georgia-extreme-winter.webp`; the old
+    `Georgia Short-film.webp` is unreferenced).
 - **Featured clients:** Beluga, Paulaner and Tempo logos are tuned in size. Leave them.
 - **Mobile hero:** the separate `hero-reel-mobile.mp4`, the framing and crop, and the 73 px
   nav offset are tuned. Leave them.
