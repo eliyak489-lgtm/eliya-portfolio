@@ -106,6 +106,8 @@ of any task that changes them.
   the work, whoever the client is.
   - Landsman and Swift files exist in `public/logos` but were removed from the ticker on
     purpose; don't re-add them unasked.
+  - BBQ N More (`public/logos/BBQ.png`) was removed from the ticker on 2026-11-29 at
+    Eliya's request; the file stays. Don't re-add it unasked.
 
 - **Images are WebP (2026-11-25):** every image over 300 KB the site uses was re-encoded
   with `cwebp -q 80` to 1920 px wide (landscape), 1440 px (portrait), 1200 px (About

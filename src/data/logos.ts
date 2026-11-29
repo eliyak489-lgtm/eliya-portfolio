@@ -11,7 +11,6 @@ export interface Logo {
 export const logos: Logo[] = [
   { src: '/logos/michelin_cropped.png',  alt: 'Michelin',        class: 'logo-michelin dark-logo' },
   { src: '/logos/motorace logo.webp',    alt: 'Motorace Israel', class: 'dark-logo' },
-  { src: '/logos/BBQ.png',               alt: 'BBQ N More',      class: 'dark-logo' },
   { src: '/logos/columbia.png',          alt: 'Columbia',        class: 'logo-columbia' },
   { src: '/logos/SKIDEAL.png',           alt: 'Skideal',         class: 'logo-skideal' },
   { src: '/logos/ishwi_cropped.png',     alt: 'Ishwi Omakase',   class: 'logo-ishwi' },
