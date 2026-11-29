@@ -9,11 +9,16 @@ const { base = '' } = Astro.props;
   <a href={base ? `${base}` : '/'} class="nav-logo" aria-label="Eliya Kapach — home">
     <img src="/brand/eliya-wordmark.png" alt="" width="1240" height="243" />
   </a>
+  <div class="nav-right">
   <ul class="nav-links">
     <li><a href={`${base}/#films`}>Work</a></li>
     <li><a href={`${base}/#about`}>About</a></li>
     <li><a href={`${base}/#contact`}>Contact</a></li>
   </ul>
+
+  <!-- Always-available primary action. Fades in once the page scrolls (the
+       hero already shows the same button at the top). -->
+  <a href={`${base}/#contact`} class="nav-cta">Let's Create</a>
 
   <button
     type="button"
@@ -27,6 +32,7 @@ const { base = '' } = Astro.props;
     <span class="nav-toggle-line"></span>
     <span class="nav-toggle-line"></span>
   </button>
+  </div>
 </nav>
 
 <div class="mobile-menu" id="mobileMenu">
@@ -54,6 +60,7 @@ const { base = '' } = Astro.props;
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Open menu');
     menu.classList.remove('open');
+    nav?.classList.remove('menu-open');
     document.body.style.overflow = '';
   }
 
@@ -63,6 +70,7 @@ const { base = '' } = Astro.props;
     toggle.setAttribute('aria-expanded', 'true');
     toggle.setAttribute('aria-label', 'Close menu');
     menu.classList.add('open');
+    nav?.classList.add('menu-open');
     document.body.style.overflow = 'hidden';
   }
 

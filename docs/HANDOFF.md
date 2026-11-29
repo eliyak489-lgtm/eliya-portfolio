@@ -4,7 +4,7 @@ Read after the root `CLAUDE.md`, which is the operating protocol and wins on any
 This file records state and decisions that aren't visible in the code. Update it at the end
 of any task that changes them.
 
-## Current state (as of 2026-11-25, vertical videos)
+## Current state (as of 2026-11-29, expert-review batch A)
 
 - Production = GitHub `main` → Cloudflare Pages → eliyakapach.com.
 - Recent commits:
@@ -24,6 +24,11 @@ of any task that changes them.
   - `c9b361f` feat(home): merge final CTA into contact section.
   - `47b1540` feat(work): vertical videos as 9:16 cards and player. Everything up to
     here is pushed.
+  - `d72d383` docs: vertical video rules in HANDOFF.
+  - `feat(home): expert-review quick wins` (2026-11-29, pushed): Let's Create is the
+    primary hero button, logos sit straight under the hero, About heading "Nice to meet
+    you. I'm Eliya Kapach.", the form comes before the FAQ, and a Let's Create button in
+    the nav fades in after 60 px of scrolling (hidden while the mobile menu is open).
   - Run `git log origin/main..main` to see anything newer that is still unpushed.
 - Remote is the clean HTTPS URL with no embedded token. Eliya pushes from his Mac.
 - Pre-existing working-tree items. Never stage, revert or delete them:
@@ -162,6 +167,12 @@ Ranked findings Eliya has seen; each still needs approval before work starts.
    reach the disk). The ELLA frame was shared in chat and is still waiting for a file.
 6. **Logo ticker motion:** it scrolls indefinitely with no pause control or
    reduced-motion handling (same WCAG 2.2.2 concern as the hero had). Not yet approved.
+8. **Expert review (2026-11-26):** a web specialist's video critique, transcribed and
+   triaged in `docs/EXPERT_REVIEW.md` (13 points: autoplaying previews, Let's Create as
+   primary, logos higher, FAQ after the form, sticky CTA, name in hero/About). Batch A
+   (points 3, 4, 10, 12, 13) is done and live. B (Selected Work showcase, categories with
+   video, form with photo), C (the name in the hero) and D (preview loops, photo, story
+   facts from Eliya) are not approved yet.
 7. **Local tooling:** the desktop app's preview launcher points at a stale node path, so
    `preview_start` with `.claude/launch.json` fails. Workaround used: run `npm run preview`
    in the background and open `http://localhost:4322` by URL.

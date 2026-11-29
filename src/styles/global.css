@@ -94,6 +94,38 @@
 
     .nav-links a:hover { color: var(--white); }
 
+    .nav-right { display: flex; align-items: center; gap: 36px; }
+
+    /* Persistent "Let's Create" pill (styled with .hero-btn.primary above).
+       Hidden at the very top, where the hero shows the same action. */
+    .nav-cta {
+      position: relative;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 10px 20px;
+      border: 1px solid;
+      border-radius: 100px;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.3s, transform 0.3s, visibility 0.3s, background 0.2s;
+    }
+    nav.scrolled .nav-cta { opacity: 1; visibility: visible; transform: none; }
+    nav.menu-open .nav-cta { opacity: 0; visibility: hidden; }
+    .nav-cta::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      transform: translate(-50%, -50%);
+    }
+
     /* Hamburger toggle — hidden on desktop, shown only in the mobile query below */
     .nav-toggle {
       display: none;
@@ -326,13 +358,19 @@
       border-color: rgba(237,231,220,0.5);
     }
 
-    .hero-btn.primary {
-      background: rgba(156,154,110,0.15);
-      border-color: rgba(156,154,110,0.4);
+    /* Primary action ("Let's Create"): solid ivory with dark ink, so it leads
+       the hierarchy over the outlined secondary button. */
+    .hero-btn.primary,
+    .nav-cta {
+      background: var(--white);
+      border-color: var(--white);
+      color: var(--dark);
     }
 
-    .hero-btn.primary:hover {
-      background: rgba(156,154,110,0.28);
+    .hero-btn.primary:hover,
+    .nav-cta:hover {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
     }
 
     /* Pause/play for the looping hero reel (WCAG 2.2.2). Quiet by default,
@@ -1228,6 +1266,8 @@
       nav { padding: 18px 20px; }
       .nav-links { display: none; }
       .nav-toggle { display: flex; }
+      .nav-right { gap: 14px; }
+      .nav-cta { font-size: 9px; letter-spacing: 0.2em; padding: 8px 14px; }
 
       /* Hero — same background-video structure as desktop (text overlaid on
          top), just a shorter box so the crop is less aggressive than a

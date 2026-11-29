@@ -43,12 +43,12 @@ const homepageProjects = [...selectedProjects].sort((a, b) => rank(a.slug) - ran
 ---
 <BaseLayout>
   <Hero />
-  <FilmGrid items={homepageProjects} />
   <LogoTicker />
+  <FilmGrid items={homepageProjects} />
   <CategoryLinks />
   <About />
   {/* <Testimonials /> — see disabled import above */}
-  <FAQ />
   {/* <InstagramPreview /> — temporarily removed, see disabled import above */}
   <ContactForm />
+  <FAQ />
 </BaseLayout>
