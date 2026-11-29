@@ -12,12 +12,17 @@
       --dark3:      #26221B;  /* card / surface */
       --gray:       #A9A093;  /* secondary text — warm taupe */
       --white:      #EDE7DC;  /* primary text — warm ivory */
+
+      /* Type (2026-11-29, Eliya's pick): Cormorant Garamond for headings and
+         titles, Manrope for everything else. The hero name keeps Syncopate. */
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-text:    'Manrope', system-ui, sans-serif;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-text);
       background-color: var(--dark);
       color: var(--white);
       overflow-x: hidden;
@@ -85,7 +90,7 @@
     .nav-links a {
       font-size: 12px;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: rgba(237,231,220,0.45);
       text-decoration: none;
@@ -102,7 +107,7 @@
       position: relative;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       text-decoration: none;
       padding: 10px 20px;
@@ -185,10 +190,10 @@
     }
 
     .mobile-menu-links a {
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      font-weight: 400;
+      letter-spacing: 0;
       color: var(--white);
       text-decoration: none;
       opacity: 0.8;
@@ -290,7 +295,7 @@
     .hero-eyebrow {
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.45em;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
       color: rgba(237,231,220,0.5);
       border: 1px solid rgba(237,231,220,0.15);
@@ -298,13 +303,19 @@
       padding: 6px 18px;
     }
 
-    .hero h1 { line-height: 0; }
-
-    .hero-wordmark {
-      display: block;
-      width: clamp(290px, 36vw, 560px);
-      height: auto;
-      margin: 4px auto 2px;
+    /* Full name in Syncopate (chosen 2026-11-29, expert review point 2). The
+       nav keeps the ELIYA wordmark PNG. The negative right margin cancels the
+       tracking after the last letter so the name stays optically centred. */
+    .hero-name {
+      font-family: 'Syncopate', var(--font-text);
+      font-weight: 400;
+      font-size: clamp(28px, 3.3vw, 51px);
+      letter-spacing: 0.22em;
+      margin: 6px -0.22em 4px 0;
+      line-height: 1.1;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--white);
     }
 
     .visually-hidden {
@@ -322,7 +333,7 @@
     .hero-available {
       font-size: 12px;
       font-weight: 500;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.14em;
       color: rgba(237,231,220,0.4);
     }
 
@@ -341,7 +352,7 @@
       display: inline-block;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       text-decoration: none;
       padding: 12px 28px;
@@ -443,7 +454,7 @@
       padding-right: 20px;
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.4em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: rgba(237,231,220,0.18);
       white-space: nowrap;
@@ -467,23 +478,25 @@
     .section-label {
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.4em;
+      letter-spacing: 0.22em;
       color: var(--blue);
       text-transform: uppercase;
       margin-bottom: 14px;
     }
 
     .section-title {
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      font-weight: 800;
-      line-height: 1.15;
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 0.98;
       margin-bottom: 12px;
     }
 
     .section-sub {
       color: var(--gray);
-      font-size: 15px;
-      font-weight: 300;
+      font-size: 16px;
+      font-weight: 400;
       line-height: 1.7;
     }
 
@@ -539,7 +552,7 @@
     .stat-label {
       font-size: 9px;
       font-weight: 600;
-      letter-spacing: 0.35em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: rgba(237,231,220,0.35);
       margin-top: 8px;
@@ -569,7 +582,7 @@
       display: none;
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: rgba(237,231,220,0.2);
     }
@@ -596,7 +609,7 @@
       margin-bottom: -1px;
       cursor: pointer;
       transition: color 0.2s, border-color 0.2s;
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-text);
     }
 
     .tab-btn:hover { color: rgba(237,231,220,0.65); }
@@ -715,24 +728,26 @@
     .sc-toggle.is-paused .icon-pause { display: none; }
     .sc-text { display: flex; flex-direction: column; align-items: flex-start; }
     .sc-num {
-      font-size: 11px; font-weight: 500; letter-spacing: 0.3em;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
       color: rgba(237,231,220,0.3);
       margin-bottom: 28px;
     }
     .sc-tag {
-      font-size: 10px; font-weight: 600; letter-spacing: 0.4em; text-transform: uppercase;
+      font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
       color: var(--blue);
       margin-bottom: 14px;
     }
     .sc-title {
-      font-size: clamp(1.8rem, 2.9vw, 2.6rem);
-      font-weight: 800;
-      line-height: 1.1;
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 4.2vw, 3.9rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 0.98;
       margin-bottom: 12px;
     }
     .sc-meta { font-size: 13px; color: var(--gray); letter-spacing: 0.04em; margin-bottom: 22px; }
     .sc-desc {
-      font-size: 15px; font-weight: 300; line-height: 1.75;
+      font-size: 17px; font-weight: 400; line-height: 1.65;
       color: rgba(237,231,220,0.78);
       max-width: 36ch;
       margin-bottom: 32px;
@@ -743,7 +758,7 @@
       background: none; border: 0; padding: 8px 0;
       cursor: pointer;
       color: var(--white);
-      font-size: 11px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
     }
     .sc-watch svg {
       width: 34px; height: 34px; padding: 10px;
@@ -847,7 +862,7 @@
     .film-tag {
       font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.35em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--blue-light);
       margin-bottom: 6px;
@@ -855,16 +870,17 @@
     }
 
     .film-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      line-height: 1.2;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.15;
       color: var(--white);
       margin-bottom: 4px;
     }
 
     .film-desc {
       font-size: 11px;
-      font-weight: 300;
+      font-weight: 400;
       color: rgba(237,231,220,0.55);
       line-height: 1.5;
     }
@@ -917,7 +933,7 @@
     .logos-label {
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.4em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: rgba(237,231,220,0.18);
       text-align: center;
@@ -1087,19 +1103,21 @@
     }
 
     .about-heading {
-      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
-      font-weight: 700;
-      line-height: 1.2;
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4vw, 3.6rem);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1;
       margin-bottom: 28px;
       color: var(--white);
       letter-spacing: -0.01em;
     }
 
     .about-text p {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 400;
       color: rgba(237,231,220,0.72);
-      line-height: 1.9;
+      line-height: 1.75;
       margin-bottom: 16px;
     }
 
@@ -1126,7 +1144,7 @@
     .skills-label {
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.4em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: rgba(237,231,220,0.2);
       margin-bottom: 14px;
@@ -1375,7 +1393,7 @@
       .nav-links { display: none; }
       .nav-toggle { display: flex; }
       .nav-right { gap: 14px; }
-      .nav-cta { font-size: 9px; letter-spacing: 0.2em; padding: 8px 14px; }
+      .nav-cta { font-size: 9px; letter-spacing: 0.14em; padding: 8px 14px; }
 
       /* Hero — same background-video structure as desktop (text overlaid on
          top), just a shorter box so the crop is less aggressive than a
@@ -1385,7 +1403,7 @@
       .hero-video { object-fit: cover; object-position: 58% center; }
       .hero-bg { background-image: url('/hero-poster.jpg'); }
       .nav-logo img { height: 17px; }
-      .hero-wordmark { width: min(240px, 64vw); }
+      .hero-name { font-size: min(24px, 6vw); letter-spacing: 0.2em; margin-right: -0.2em; }
       .hero-video-toggle { right: 16px; bottom: 16px; }
       .hero-eyebrow { font-size: 9px; letter-spacing: 0.18em; padding: 6px 14px; white-space: nowrap; }
       .hero-available { text-align: center; }
@@ -1412,7 +1430,7 @@
       .sc-row--flip .sc-media { order: 0; }
       .sc-num, .sc-meta, .sc-desc, .sc-watch { display: none; }
       .sc-tag { font-size: 9px; margin-bottom: 8px; }
-      .sc-title { font-size: 22px; margin-bottom: 4px; }
+      .sc-title { font-size: 32px; margin-bottom: 6px; }
       .sc-toggle { right: 10px; bottom: 10px; }
       .sc-all { margin-top: 0; }
       .films-grid--selected { grid-template-columns: 1fr; gap: 14px; max-width: 520px; }
@@ -1484,7 +1502,7 @@
       background: linear-gradient(135deg, var(--dark3), var(--dark2));
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: rgba(237,231,220,0.25);
     }
@@ -1497,9 +1515,11 @@
     }
 
     .page-hero-title {
-      font-size: clamp(2.2rem, 5.5vw, 4rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 8vw, 6.4rem);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -0.025em;
       color: var(--white);
       margin-bottom: 16px;
     }
@@ -1523,7 +1543,7 @@
     /* "Projects by Category" heading ~10% smaller than the shared .section-title
        (scoped to this section only; same font, weight, alignment, and margins). */
     .category-links-section .section-title {
-      font-size: clamp(1.62rem, 3.6vw, 2.7rem);
+      font-size: clamp(2.5rem, 5.4vw, 4.4rem);
     }
 
     .category-grid {
@@ -1579,15 +1599,16 @@
     }
 
     .category-card-title {
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 500;
       color: var(--white);
       margin-bottom: 6px;
     }
 
     .category-card-blurb {
       font-size: 13px;
-      font-weight: 300;
+      font-weight: 400;
       line-height: 1.6;
       color: rgba(237,231,220,0.5);
       margin-bottom: 10px;
@@ -1646,7 +1667,7 @@
 
     .testimonial-quote {
       font-size: 14px;
-      font-weight: 300;
+      font-weight: 400;
       line-height: 1.7;
       color: rgba(237,231,220,0.75);
       margin-bottom: 22px;
@@ -1714,7 +1735,7 @@
     .faq-answer {
       padding: 0 32px 24px 4px;
       font-size: 14px;
-      font-weight: 300;
+      font-weight: 400;
       line-height: 1.8;
       color: rgba(237,231,220,0.6);
     }
@@ -1728,10 +1749,11 @@
     }
 
     .final-cta-title {
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      font-weight: 800;
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6.6vw, 5.2rem);
+      font-weight: 400;
       letter-spacing: -0.02em;
-      line-height: 1.15;
+      line-height: 0.98;
       color: var(--white);
       max-width: 700px;
       margin: 14px auto 18px;
@@ -1846,7 +1868,7 @@
     .form-label {
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: rgba(237,231,220,0.35);
     }
@@ -1854,7 +1876,7 @@
     .form-field input,
     .form-field select,
     .form-field textarea {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-text);
       font-size: 14px;
       color: var(--white);
       background: rgba(237,231,220,0.04);
@@ -1905,7 +1927,7 @@
       margin-top: 24px;
       text-align: center;
       font-size: 13px;
-      font-weight: 300;
+      font-weight: 400;
       color: rgba(237,231,220,0.4);
     }
 
@@ -1973,12 +1995,13 @@
     }
 
     .cs-hero-title {
-      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
-      font-weight: 800;
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 6.4vw, 4.8rem);
+      font-weight: 400;
       color: var(--white);
       letter-spacing: -0.01em;
       margin: 10px 0 8px;
-      line-height: 1.15;
+      line-height: 1.05;
     }
 
     .cs-hero-client {
@@ -1998,7 +2021,7 @@
     .cs-block-label {
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.35em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--blue);
       margin-bottom: 18px;
@@ -2006,7 +2029,7 @@
 
     .cs-block-text {
       font-size: 16px;
-      font-weight: 300;
+      font-weight: 400;
       line-height: 1.9;
       color: rgba(237,231,220,0.75);
     }

@@ -44,13 +44,30 @@ of any task that changes them.
 - **Identity (Option A, approved and live):**
   - Nav: the original geometric ELIYA wordmark PNG `public/brand/eliya-wordmark.png`
     (1240×243), shown at 20 px tall on desktop and 17 px on mobile.
-  - Hero: the same wordmark replaces the old Akira "ELIYA KAPACH".
-    - Width is `clamp(290px, 36vw, 560px)` on desktop and `min(240px, 64vw)` on mobile.
-    - The H1 keeps a visually hidden "Eliya Kapach".
+  - Hero (changed 2026-11-29, Eliya's choice after the expert review): the full name
+    "ELIYA KAPACH" set in **Syncopate 400** (Google Fonts, free licence), tracking
+    0.22em, `clamp(28px, 3.3vw, 51px)` desktop and `min(24px, 6vw)` mobile, as the
+    visible H1 (`.hero-name`). Chosen from four options (Jost, Syncopate, Michroma,
+    Cormorant). The ELIYA wordmark PNG is no longer in the hero; it stays in the nav.
   - Footer: the original handwritten signature `public/brand/eliya-signature.png` (498×177),
     64 px tall on desktop and 46 px on mobile, centred above the social icons.
-  - Keep these sizes. Never recreate the marks in type.
+  - Keep these sizes. Never recreate the ELIYA wordmark or the signature in type.
   - The Akira Expanded font was removed from the site; it was a "Demo" licence from cdnfonts.
+- **Typography (2026-11-29, Eliya's choice from mockups):** headings and titles in
+  **Cormorant Garamond** 400/500 (`--font-display`), all other text in **Manrope**
+  (`--font-text`); Inter is gone. The hero name stays Syncopate. Applied to section
+  titles, showcase titles, card titles, About heading, contact headline, page and case
+  study titles, and the mobile menu (serif, sentence case). Small tracked uppercase
+  labels and buttons stay in Manrope. All three fonts load in one Google Fonts request
+  in `BaseLayout.astro`.
+  - Tuned from a study of production-company and filmmaker sites (2026-11-29:
+    Somesuch, Smuggler, Prettybird, Iconoclast, Pulse Films, A24, MUBI, Sam Kolder).
+    Their shared rules, now applied here: one family carries the hierarchy (weights
+    400–500, never 800); display type is large with tight leading (0.95–1.0) and
+    negative tracking (−1.5 to −2.5%); small labels are 10–12 px with modest tracking
+    (~0.15–0.22em, we had up to 0.45em); body copy is 16–18 px at regular weight
+    (we had 15 px Light). Serif display is our deliberate difference from the
+    all-grotesk studios, suited to hospitality and travel.
 - **Selected Work = showcase (2026-11-29, approved from a mockup, expert review point 7):**
   `src/components/SelectedShowcase.astro` replaces the grid on the homepage. Six
   landscape projects, one large row each (film 1.75 : text 1, sides alternating): number,
@@ -67,6 +84,11 @@ of any task that changes them.
     `EXTREME Winter Journey with Motorace.`); the clean-up is open item 2.
   - `FilmGrid.astro` and the `.films-grid--selected` CSS are now unused; deleting them
     needs Eliya's approval.
+  - Titles cleaned 2026-11-29 (Eliya approved): "Where Silence Speaks", "Extreme Winter
+    Journey", "5 Days Across Europe". Mongolia uses Eliya's own frame
+    (`thumbnails/mongolia-where-silence-speaks.webp`; the old `.jpeg` is unreferenced).
+    Georgia still has the YouTube frame with burned-in text: the frame Eliya sent looked
+    like the Europe shoot, so it's waiting for confirmation.
 - **Featured clients:** Beluga, Paulaner and Tempo logos are tuned in size. Leave them.
 - **Mobile hero:** the separate `hero-reel-mobile.mp4`, the framing and crop, and the 73 px
   nav offset are tuned. Leave them.
@@ -149,8 +171,7 @@ Ranked findings Eliya has seen; each still needs approval before work starts.
 3. **Desktop hero** is 630 px of a 900 px screen, so "Selected Work" shows on the first
    screen, and a 45% black overlay dims the reel. Proposal: full-screen desktop hero,
    darkening only behind the text. Mobile hero stays as tuned.
-4. **Typography:** Inter 800 at 48 px headings clash with the thin geometric wordmark.
-   Proposal: lighter weight with tracking, or a refined display face; show two options.
+4. ~~Typography~~ done (2026-11-29): Cormorant Garamond + Manrope, see Identity.
 5. ~~End of page reads backwards~~ done (`c9b361f`): one contact section, the "Let's make
    something worth remembering." headline above the form, one Send action.
    `src/components/FinalCTA.astro` and its `.final-cta-*` CSS (except `.final-cta-title`,

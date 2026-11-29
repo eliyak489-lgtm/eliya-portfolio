@@ -100,17 +100,17 @@ export const projects: Project[] = [
     description: 'A Short Film', youtubeId: 'vQZNnYF7PzM',
     thumbnail: '/thumbnails/The Big Trip.webp', alt: 'The Big Trip', selected: true },
 
-  { slug: 'extreme-winter-georgia', title: 'EXTREME Winter Journey with Motorace.', category: 'travel', category4: 'travel-films', tag: 'Travel Film',
+  { slug: 'extreme-winter-georgia', title: 'Extreme Winter Journey', category: 'travel', category4: 'travel-films', tag: 'Travel Film',
     description: 'A Short Travel film for a Travel Agency', youtubeId: 'PR7lMcs9gxY',
     thumbnail: '/thumbnails/Georgia Short-film.webp', alt: 'Georgia', selected: true,
     client: 'Motorace', location: 'Georgia' },
 
-  { slug: 'where-silence-speaks-mongolia', title: '"Where Silence Speaks"', category: 'travel', category4: 'travel-films', tag: 'Travel Film',
+  { slug: 'where-silence-speaks-mongolia', title: 'Where Silence Speaks', category: 'travel', category4: 'travel-films', tag: 'Travel Film',
     description: 'A Cinematic Travel Film', youtubeId: '7FkayPsf1UU',
-    thumbnail: '/thumbnails/Mongolia Short-film.jpeg', alt: 'Mongolia', selected: true,
+    thumbnail: '/thumbnails/mongolia-where-silence-speaks.webp', alt: 'Mongolia', selected: true,
     location: 'Mongolia' },
 
-  { slug: 'europe-motorace', title: '5 Days Journey across EUROPE', category: 'travel', category4: 'travel-films', tag: 'Travel Film',
+  { slug: 'europe-motorace', title: '5 Days Across Europe', category: 'travel', category4: 'travel-films', tag: 'Travel Film',
     description: 'A Short Travel film for a Travel Agency', youtubeId: '2qDpO2YTKBc',
     thumbnail: '/thumbnails/motorace-5-days-europe.webp', alt: 'Motorace', selected: true,
     client: 'Motorace', location: 'Europe' },
