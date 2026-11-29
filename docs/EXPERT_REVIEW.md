@@ -49,6 +49,9 @@ anything there that was really killer.
 - **4: Logos higher up.** Move `LogoTicker` straight after the Hero, or into the bottom edge of the hero. This connects to design-review finding 3 (full-screen hero).
 
 ### B. Bigger changes (a redesign of a section, so a mockup first)
+> **Status (2026-11-29):** direction (b) approved from a mockup and built
+> (`SelectedShowcase.astro`). Still needed from Eliya: a preview loop per project, 2–3
+> lines of story per project, and clean frames for Mongolia and Georgia.
 - **5 + 7: Selected Work.** Choose one of two directions:
   - (a) A wider grid with bigger cards;
   - (b) His preferred direction: a vertical showcase of 5–6 projects, each a large muted video playing on its own with 2–3 lines of story beside it, then "All Projects →". This also solves design-review finding 6 (thin stories).

@@ -651,6 +651,114 @@
 
     /* Vertical band (/work, category pages): 9:16 cards for YouTube Shorts,
        kept apart from the 16:10 grid so each grid keeps one rhythm. */
+    /* ─── SELECTED WORK SHOWCASE (homepage) ───
+       One large row per project, sides alternating. SelectedShowcase.astro. */
+    .showcase { padding: 96px 40px 110px; }
+    .showcase .films-header { margin-bottom: 72px; }
+    .sc-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+      gap: 64px;
+      align-items: center;
+      max-width: 1360px;
+      margin: 0 auto 120px;
+    }
+    .sc-row--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+    .sc-row--flip .sc-media { order: 2; }
+    .sc-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 4px;
+      background: var(--dark3);
+    }
+    .sc-trigger { position: absolute; inset: 0; cursor: pointer; }
+    .sc-trigger img,
+    .sc-trigger video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.8s cubic-bezier(0.2, 0.6, 0.2, 1);
+    }
+    .sc-trigger::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(21,19,15,0.35));
+      transition: opacity 0.4s;
+    }
+    .sc-trigger:hover img,
+    .sc-trigger:hover video { transform: scale(1.03); }
+    .sc-trigger:focus-visible { outline: 2px solid var(--blue-light); outline-offset: -2px; }
+    .sc-toggle {
+      position: absolute;
+      right: 16px; bottom: 16px;
+      z-index: 2;
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(237,231,220,0.2);
+      background: rgba(21,19,15,0.35);
+      color: rgba(237,231,220,0.7);
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .sc-toggle::after {
+      content: ""; position: absolute; left: 50%; top: 50%;
+      width: 44px; height: 44px; transform: translate(-50%, -50%);
+    }
+    .sc-toggle:hover { color: var(--white); border-color: rgba(237,231,220,0.5); }
+    .sc-toggle:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 3px; }
+    .sc-toggle svg { width: 12px; height: 12px; }
+    .sc-toggle .icon-play { display: none; }
+    .sc-toggle.is-paused .icon-play { display: block; }
+    .sc-toggle.is-paused .icon-pause { display: none; }
+    .sc-text { display: flex; flex-direction: column; align-items: flex-start; }
+    .sc-num {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.3em;
+      color: rgba(237,231,220,0.3);
+      margin-bottom: 28px;
+    }
+    .sc-tag {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 14px;
+    }
+    .sc-title {
+      font-size: clamp(1.8rem, 2.9vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .sc-meta { font-size: 13px; color: var(--gray); letter-spacing: 0.04em; margin-bottom: 22px; }
+    .sc-desc {
+      font-size: 15px; font-weight: 300; line-height: 1.75;
+      color: rgba(237,231,220,0.78);
+      max-width: 36ch;
+      margin-bottom: 32px;
+    }
+    .sc-watch {
+      position: relative;
+      display: inline-flex; align-items: center; gap: 12px;
+      background: none; border: 0; padding: 8px 0;
+      cursor: pointer;
+      color: var(--white);
+      font-size: 11px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
+    }
+    .sc-watch svg {
+      width: 34px; height: 34px; padding: 10px;
+      border: 1px solid rgba(237,231,220,0.35); border-radius: 50%;
+      fill: currentColor;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .sc-watch:hover svg { background: var(--white); color: var(--dark); border-color: var(--white); }
+    .sc-watch:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 4px; }
+    .sc-all { text-align: center; margin-top: -20px; }
+    @media (prefers-reduced-motion: reduce) {
+      .sc-trigger img, .sc-trigger video { transition: none; }
+      .sc-trigger:hover img, .sc-trigger:hover video { transform: none; }
+    }
+
     .films-section--vertical { padding-top: 0; }
     .films-grid--vertical { grid-template-columns: repeat(5, 1fr); }
     .film-card.film-card--vertical { aspect-ratio: 9 / 16; }
@@ -1297,6 +1405,16 @@
          desktop column spans (needed so span 6 doesn't create implicit tracks),
          and let the wide band relax to a large 16:9 hero rather than a thin
          strip. */
+      /* Showcase: film full width, then only the tag and title. */
+      .showcase { padding: 60px 20px 70px; }
+      .showcase .films-header { margin-bottom: 36px; }
+      .sc-row, .sc-row--flip { grid-template-columns: 1fr; gap: 18px; margin-bottom: 56px; }
+      .sc-row--flip .sc-media { order: 0; }
+      .sc-num, .sc-meta, .sc-desc, .sc-watch { display: none; }
+      .sc-tag { font-size: 9px; margin-bottom: 8px; }
+      .sc-title { font-size: 22px; margin-bottom: 4px; }
+      .sc-toggle { right: 10px; bottom: 10px; }
+      .sc-all { margin-top: 0; }
       .films-grid--selected { grid-template-columns: 1fr; gap: 14px; max-width: 520px; }
       .films-grid--selected > .film-card { grid-column: auto !important; }
       .films-grid--selected > .film-card:nth-child(3) { aspect-ratio: 16 / 9; }

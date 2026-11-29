@@ -48,6 +48,12 @@ export interface Project {
   // ── Vertical (9:16) videos, i.e. YouTube Shorts ──
   vertical?: boolean;            // true = vertical card band + 9:16 player
   verticalThumbnail?: string;    // 9:16 card image when `thumbnail` is landscape
+
+  // ── Homepage showcase (Selected Work) ──
+  location?: string;             // shown after the client, e.g. "El Salvador"
+  // Short silent loop that plays in place of the thumbnail (6–10 s, ~1280 px,
+  // 1–2 MB, exported from Resolve). Files live in /public/previews/.
+  preview?: { mp4: string; webm?: string };
 }
 
 export const projects: Project[] = [
@@ -57,7 +63,7 @@ export const projects: Project[] = [
   { slug: 'ishwi-omakase', title: 'Ishwi Omakase', category: 'commercial', category4: 'hotels-resorts', tag: 'Commercial',
     description: 'A cinematic portrait of Ishwi Omakase at Mizata by Antiresort, El Salvador.', youtubeId: 'nlnkIxBwEZc',
     thumbnail: '/thumbnails/ishwi-omakase.webp', alt: 'Ishwi Omakase', featured: true, selected: true,
-    client: 'Ishwi Omakase / Mizata by Antiresort', role: 'Director, Cinematographer, Editor, Colorist.' },
+    client: 'Ishwi Omakase / Mizata by Antiresort', location: 'El Salvador', role: 'Director, Cinematographer, Editor, Colorist.' },
 
   // Morning Ritual — El Salvador, 2026 (no `location`/`year` fields exist in
   // the schema yet, noting here so it isn't lost).
@@ -71,13 +77,13 @@ export const projects: Project[] = [
   { slug: 'the-westin-cozumel', title: 'The Westin Cozumel', category: 'commercial', category4: 'hotels-resorts', tag: 'Commercial',
     description: 'A cinematic film capturing the rooftop experience at The Westin Cozumel, where architecture, ocean views, and atmosphere come together.',
     youtubeId: 'UOiiDv3qbjs', thumbnail: '/thumbnails/the-westin.webp', alt: 'The Westin Cozumel', featured: true, selected: true,
-    client: 'The Westin Cozumel', role: 'Director, Cinematographer, Editor, Colorist.' },
+    client: 'The Westin Cozumel', location: 'Cozumel, Mexico', role: 'Director, Cinematographer, Editor, Colorist.' },
 
   // Ritual x Escape — OAKS Hotel, 2026 (no `location`/`year` fields exist in
   // the schema yet, noting here so it isn't lost).
   { slug: 'ritual-x-escape', title: 'Ritual x Escape', category: 'commercial', category4: 'hotels-resorts', tag: 'Commercial',
     description: 'A cinematic portrait of Ritual x Escape at OAKS Hotel.', youtubeId: '9IV2a8Qxta0',
-    thumbnail: '/thumbnails/oaks-resort-1440.webp', alt: 'Ritual x Escape', featured: true, selected: true,
+    thumbnail: '/thumbnails/oaks-resort-1440.webp', alt: 'Ritual x Escape', featured: true, selected: false,
     client: 'OAKS Hotel', role: 'Director, Cinematographer, Editor, Colorist.',
     vertical: true },
 
@@ -96,15 +102,18 @@ export const projects: Project[] = [
 
   { slug: 'extreme-winter-georgia', title: 'EXTREME Winter Journey with Motorace.', category: 'travel', category4: 'travel-films', tag: 'Travel Film',
     description: 'A Short Travel film for a Travel Agency', youtubeId: 'PR7lMcs9gxY',
-    thumbnail: '/thumbnails/Georgia Short-film.webp', alt: 'Georgia', selected: true },
+    thumbnail: '/thumbnails/Georgia Short-film.webp', alt: 'Georgia', selected: true,
+    client: 'Motorace', location: 'Georgia' },
 
   { slug: 'where-silence-speaks-mongolia', title: '"Where Silence Speaks"', category: 'travel', category4: 'travel-films', tag: 'Travel Film',
     description: 'A Cinematic Travel Film', youtubeId: '7FkayPsf1UU',
-    thumbnail: '/thumbnails/Mongolia Short-film.jpeg', alt: 'Mongolia', selected: true },
+    thumbnail: '/thumbnails/Mongolia Short-film.jpeg', alt: 'Mongolia', selected: true,
+    location: 'Mongolia' },
 
   { slug: 'europe-motorace', title: '5 Days Journey across EUROPE', category: 'travel', category4: 'travel-films', tag: 'Travel Film',
     description: 'A Short Travel film for a Travel Agency', youtubeId: '2qDpO2YTKBc',
-    thumbnail: '/thumbnails/motorace-5-days-europe.webp', alt: 'Motorace', selected: true },
+    thumbnail: '/thumbnails/motorace-5-days-europe.webp', alt: 'Motorace', selected: true,
+    client: 'Motorace', location: 'Europe' },
 
   { slug: 'hakuba-japan', title: 'HAKUBA | JAPAN', category: 'travel', category4: 'travel-films', tag: 'Travel Film',
     description: 'A Unique Snowboard Experience', youtubeId: 'lVagyUuHFx8',
@@ -122,7 +131,7 @@ export const projects: Project[] = [
 
   { slug: 'swift-optics', title: 'SWIFT OPTICS', category: 'commercial', category4: 'outdoor-brands', tag: 'Commercial',
     description: 'An E-Commerce Commercial', youtubeId: 'xrxgmFpYzoQ',
-    thumbnail: '/thumbnails/swift44.webp', alt: 'Swift', selected: true,
+    thumbnail: '/thumbnails/swift44.webp', alt: 'Swift', selected: false,
     vertical: true },
 
   { slug: 'landsman', title: 'Landsman', category: 'commercial', category4: 'commercials', tag: 'Commercial',

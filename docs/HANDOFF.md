@@ -51,8 +51,22 @@ of any task that changes them.
     64 px tall on desktop and 46 px on mobile, centred above the social icons.
   - Keep these sizes. Never recreate the marks in type.
   - The Akira Expanded font was removed from the site; it was a "Demo" licence from cdnfonts.
-- **Selected Work:** no visible film titles or captions on thumbnails on mobile. Explicitly
-  rejected.
+- **Selected Work = showcase (2026-11-29, approved from a mockup, expert review point 7):**
+  `src/components/SelectedShowcase.astro` replaces the grid on the homepage. Six
+  landscape projects, one large row each (film 1.75 : text 1, sides alternating): number,
+  category, title, client · location, `overview ?? description`, "Watch the film", then
+  "All Projects →" to `/work/`. Order is `selectedOrder` in `index.astro`.
+  - Swift Optics and Ritual x Escape (vertical) were set `selected: false`.
+  - Mobile: film full width, then only category and title, **below** the film (still no
+    text on the thumbnails). This replaces the old "no titles on mobile" rule.
+  - Preview loops: set `preview: { mp4, webm? }` on a project and put the files in
+    `public/previews/` (6–10 s, silent, ~1280 px, 1–2 MB). The loop loads near the
+    viewport, plays only while on screen, has its own pause button, and stays paused under
+    reduced motion. Without `preview` the thumbnail shows. No loops exist yet.
+  - Titles come straight from `projects.ts` (e.g. `"Where Silence Speaks"` with quotes,
+    `EXTREME Winter Journey with Motorace.`); the clean-up is open item 2.
+  - `FilmGrid.astro` and the `.films-grid--selected` CSS are now unused; deleting them
+    needs Eliya's approval.
 - **Featured clients:** Beluga, Paulaner and Tempo logos are tuned in size. Leave them.
 - **Mobile hero:** the separate `hero-reel-mobile.mp4`, the framing and crop, and the 73 px
   nav offset are tuned. Leave them.
@@ -170,7 +184,8 @@ Ranked findings Eliya has seen; each still needs approval before work starts.
 8. **Expert review (2026-11-26):** a web specialist's video critique, transcribed and
    triaged in `docs/EXPERT_REVIEW.md` (13 points: autoplaying previews, Let's Create as
    primary, logos higher, FAQ after the form, sticky CTA, name in hero/About). Batch A
-   (points 3, 4, 10, 12, 13) is done and live. B (Selected Work showcase, categories with
+   (points 3, 4, 10, 12, 13) is done and live; the Selected Work showcase (7) is built and
+   waiting for loops and story text. The rest of B (6 hover preview, categories with
    video, form with photo), C (the name in the hero) and D (preview loops, photo, story
    facts from Eliya) are not approved yet.
 7. **Local tooling:** the desktop app's preview launcher points at a stale node path, so

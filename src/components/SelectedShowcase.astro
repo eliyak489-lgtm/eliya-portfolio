@@ -1,0 +1,108 @@
+---
+// Selected Work, homepage only: one large row per project (film on one side,
+// its story on the other, sides alternating), then a link to all projects.
+// Approved from the 2026-11-29 mockup (expert review point 7).
+//
+// A project with `preview` plays its short silent loop in place of the
+// thumbnail while the row is on screen; each loop has its own pause button
+// (WCAG 2.2.2) and reduced motion leaves it paused. Without a loop the
+// thumbnail is shown. Clicking the film or "Watch the film" opens the
+// YouTube modal (VideoModal.astro). On mobile only the tag and title show.
+import type { Project } from '../data/projects.ts';
+import { categories } from '../data/categories.ts';
+
+interface Props { items: Project[]; }
+const { items } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+// The label above each title is the project's category ("Hotels & Resorts").
+const categoryTitle = (p: Project) => categories.find((c) => c.slug === p.category4)?.title ?? p.tag;
+---
+<section class="films-section showcase" id="films">
+  <div class="films-header">
+    <div>
+      <h2 class="section-title">Selected Work</h2>
+    </div>
+  </div>
+
+  {items.map((p, i) => {
+    const meta = [p.client, p.location].filter(Boolean).join(' · ');
+    return (
+      <article class:list={['sc-row', { 'sc-row--flip': i % 2 === 1 }]}>
+        <div class="sc-media">
+          <div class="sc-trigger" data-video-id={p.youtubeId} role="button" tabindex="0" aria-label={`Play ${p.title}`}>
+            {p.preview ? (
+              <video class="sc-loop" muted loop playsinline preload="none" poster={p.thumbnail} aria-hidden="true">
+                {p.preview.webm && <source data-src={p.preview.webm} type="video/webm" />}
+                <source data-src={p.preview.mp4} type="video/mp4" />
+              </video>
+            ) : (
+              <img src={p.thumbnail} alt={p.alt ?? p.title} loading="lazy" />
+            )}
+          </div>
+          {p.preview && (
+            <button type="button" class="sc-toggle is-paused" aria-label={`Play preview of ${p.title}`}>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          )}
+        </div>
+        <div class="sc-text">
+          <span class="sc-num">{pad(i + 1)} / {pad(items.length)}</span>
+          <span class="sc-tag">{categoryTitle(p)}</span>
+          <h3 class="sc-title">{p.title}</h3>
+          {meta && <p class="sc-meta">{meta}</p>}
+          <p class="sc-desc">{p.overview ?? p.description}</p>
+          <button type="button" class="sc-watch" data-video-id={p.youtubeId}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span>Watch the film</span>
+          </button>
+        </div>
+      </article>
+    );
+  })}
+
+  <div class="sc-all"><a href="/work/" class="hero-btn">All Projects &rarr;</a></div>
+</section>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rows = document.querySelectorAll<HTMLElement>('.showcase .sc-media');
+
+  rows.forEach((media) => {
+    const video = media.querySelector<HTMLVideoElement>('.sc-loop');
+    const toggle = media.querySelector<HTMLButtonElement>('.sc-toggle');
+    if (!video || !toggle) return;
+    const name = toggle.getAttribute('aria-label')?.replace(/^(Play|Pause) preview of /, '') ?? '';
+    let userPaused = reduceMotion;
+    let loaded = false;
+
+    const load = () => {
+      if (loaded) return;
+      video.querySelectorAll<HTMLSourceElement>('source[data-src]').forEach((s) => { s.src = s.dataset.src!; });
+      video.load();
+      loaded = true;
+    };
+    const sync = () => {
+      toggle.classList.toggle('is-paused', video.paused);
+      toggle.setAttribute('aria-label', `${video.paused ? 'Play' : 'Pause'} preview of ${name}`);
+    };
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+
+    toggle.addEventListener('click', () => {
+      load();
+      if (video.paused) { userPaused = false; video.play().catch(() => {}); }
+      else { userPaused = true; video.pause(); }
+    });
+
+    // Load when the row comes near, play only while it is on screen.
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        load();
+        if (!userPaused) video.play().catch(() => {});
+      } else if (!video.paused) {
+        video.pause();
+      }
+    }, { rootMargin: '200px 0px', threshold: 0.25 }).observe(media);
+  });
+</script>
