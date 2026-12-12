@@ -129,7 +129,7 @@ export const projects: Project[] = [
   { slug: 'columbia-collection', title: 'COLUMBIA Collection content.', category: 'commercial', category4: 'outdoor-brands', tag: 'Commercial',
     description: 'Content creation', youtubeId: 'd3XDuQyPynU',
     thumbnail: '/thumbnails/columbia-polo.webp', alt: 'Columbia Polo', selected: false,
-    vertical: true, verticalThumbnail: '/thumbnails/vertical/columbia-collection.webp' },
+    vertical: true, verticalThumbnail: '/thumbnails/vertical/columbia-collection-still.webp' },
 
   { slug: 'columbia-travel', title: 'COLUMBIA Travel Collection', category: 'commercial', category4: 'outdoor-brands', tag: 'Commercial',
     description: 'Content creation', youtubeId: 'E0hv_Tgnp1Q',
@@ -184,11 +184,12 @@ export const projects: Project[] = [
     description: 'Hospitality content for OAKS Hotel.', youtubeId: '21iZA6JokbQ',
     thumbnail: '/thumbnails/oaks-summer-by-the-pool.webp', selected: false,
     client: 'OAKS Hotel',
-    vertical: true, verticalThumbnail: '/thumbnails/vertical/oaks-summer-by-the-pool.webp' },
+    vertical: true, verticalThumbnail: '/thumbnails/vertical/oaks-summer-by-the-pool-still.webp' },
 
   { slug: 'oaks-sun-to-star', title: 'Sun To Star', category: 'commercial', category4: 'hotels-resorts', tag: 'Commercial',
     description: 'Hospitality content for OAKS Hotel.', youtubeId: 'aenusqAus3E',
-    thumbnail: '/thumbnails/oaks-sun-to-star.webp', selected: false,
+    thumbnail: '/thumbnails/oaks-sun-to-star.webp',
+    verticalThumbnail: '/thumbnails/vertical/oaks-sun-to-star-still.webp', selected: false,
     client: 'OAKS Hotel',
     vertical: true },
 
@@ -232,20 +233,23 @@ export const projects: Project[] = [
   // Columbia → Outdoor Brands
   { slug: 'columbia-grand-trek', title: 'GRAND TREK Coat', category: 'commercial', category4: 'outdoor-brands', tag: 'Commercial',
     description: 'Content creation for Columbia.', youtubeId: 'mBz81f7KI-s',
-    thumbnail: '/thumbnails/columbia-grand-trek.jpg', alt: 'Columbia Grand Trek Coat', selected: false,
+    thumbnail: '/thumbnails/columbia-grand-trek.jpg',
+    verticalThumbnail: '/thumbnails/vertical/columbia-grand-trek-still.webp', alt: 'Columbia Grand Trek Coat', selected: false,
     client: 'Columbia',
     vertical: true },
 
   { slug: 'columbia-peakfreak', title: 'PeakFreak Titanium OutDry', category: 'commercial', category4: 'outdoor-brands', tag: 'Commercial',
     description: 'Content creation for Columbia.', youtubeId: 'Yg7kmvIq_8w',
-    thumbnail: '/thumbnails/columbia-peakfreak.jpg', alt: 'Columbia PeakFreak Titanium OutDry', selected: false,
+    thumbnail: '/thumbnails/columbia-peakfreak.jpg',
+    verticalThumbnail: '/thumbnails/vertical/columbia-peakfreak-still.webp', alt: 'Columbia PeakFreak Titanium OutDry', selected: false,
     client: 'Columbia',
     vertical: true },
 
   // ALMERA → Hotels & Resorts
   { slug: 'almera-spa', title: 'Spa', category: 'commercial', category4: 'hotels-resorts', tag: 'Commercial',
     description: 'Hospitality content for ALMERA.', youtubeId: 'j3naBSdKrd0',
-    thumbnail: '/thumbnails/almera-spa.jpg', alt: 'ALMERA spa', selected: false,
+    thumbnail: '/thumbnails/almera-spa.jpg',
+    verticalThumbnail: '/thumbnails/vertical/almera-spa-still.webp', alt: 'ALMERA spa', selected: false,
     client: 'ALMERA',
     vertical: true },
 
