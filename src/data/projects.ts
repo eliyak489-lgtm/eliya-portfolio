@@ -62,6 +62,7 @@ export const projects: Project[] = [
   // exist in the schema yet, noting here so it isn't lost).
   { slug: 'ishwi-omakase', title: 'Ishwi Omakase', category: 'commercial', category4: 'hotels-resorts', tag: 'Commercial',
     description: 'A cinematic portrait of Ishwi Omakase at Mizata by Antiresort, El Salvador.', youtubeId: 'nlnkIxBwEZc',
+    preview: { mp4: '/previews/ishwi-omakase.mp4' },
     thumbnail: '/thumbnails/ishwi-omakase.webp', alt: 'Ishwi Omakase', featured: true, selected: true,
     client: 'Ishwi Omakase / Mizata by Antiresort', location: 'El Salvador', role: 'Director, Cinematographer, Editor, Colorist.' },
 
@@ -76,7 +77,8 @@ export const projects: Project[] = [
   // exist in the schema yet, noting here so it isn't lost).
   { slug: 'the-westin-cozumel', title: 'The Westin Cozumel', category: 'commercial', category4: 'hotels-resorts', tag: 'Commercial',
     description: 'A cinematic film capturing the rooftop experience at The Westin Cozumel, where architecture, ocean views, and atmosphere come together.',
-    youtubeId: 'UOiiDv3qbjs', thumbnail: '/thumbnails/the-westin.webp', alt: 'The Westin Cozumel', featured: true, selected: true,
+    youtubeId: 'UOiiDv3qbjs', preview: { mp4: '/previews/the-westin-cozumel.mp4' },
+    thumbnail: '/thumbnails/the-westin.webp', alt: 'The Westin Cozumel', featured: true, selected: true,
     client: 'The Westin Cozumel', location: 'Cozumel, Mexico', role: 'Director, Cinematographer, Editor, Colorist.' },
 
   // Ritual x Escape — OAKS Hotel, 2026 (no `location`/`year` fields exist in
@@ -98,20 +100,24 @@ export const projects: Project[] = [
   // ── Short Travel Films ──
   { slug: 'the-big-trip', title: 'The Big Trip', category: 'travel', category4: 'travel-films', tag: 'Travel Film',
     description: 'A Short Film', youtubeId: 'vQZNnYF7PzM',
+    preview: { mp4: '/previews/the-big-trip.mp4' },
     thumbnail: '/thumbnails/The Big Trip.webp', alt: 'The Big Trip', selected: true },
 
   { slug: 'extreme-winter-georgia', title: 'Extreme Winter Journey', category: 'travel', category4: 'travel-films', tag: 'Travel Film',
     description: 'A Short Travel film for a Travel Agency', youtubeId: 'PR7lMcs9gxY',
+    preview: { mp4: '/previews/extreme-winter-georgia.mp4' },
     thumbnail: '/thumbnails/georgia-extreme-winter.webp', alt: 'Georgia', selected: true,
     client: 'Motorace', location: 'Georgia' },
 
   { slug: 'where-silence-speaks-mongolia', title: 'Where Silence Speaks', category: 'travel', category4: 'travel-films', tag: 'Travel Film',
     description: 'A Cinematic Travel Film', youtubeId: '7FkayPsf1UU',
+    preview: { mp4: '/previews/where-silence-speaks-mongolia.mp4' },
     thumbnail: '/thumbnails/mongolia-where-silence-speaks.webp', alt: 'Mongolia', selected: true,
     location: 'Mongolia' },
 
   { slug: 'europe-motorace', title: '5 Days Across Europe', category: 'travel', category4: 'travel-films', tag: 'Travel Film',
     description: 'A Short Travel film for a Travel Agency', youtubeId: '2qDpO2YTKBc',
+    preview: { mp4: '/previews/europe-motorace.mp4' },
     thumbnail: '/thumbnails/motorace-5-days-europe.webp', alt: 'Motorace', selected: true,
     client: 'Motorace', location: 'Europe' },
 
