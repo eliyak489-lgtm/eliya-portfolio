@@ -129,7 +129,7 @@ export const projects: Project[] = [
   { slug: 'columbia-collection', title: 'COLUMBIA Collection content.', category: 'commercial', category4: 'outdoor-brands', tag: 'Commercial',
     description: 'Content creation', youtubeId: 'd3XDuQyPynU',
     thumbnail: '/thumbnails/columbia-polo.webp', alt: 'Columbia Polo', selected: false,
-    vertical: true, verticalThumbnail: '/thumbnails/vertical/columbia-collection-still.webp' },
+    vertical: true, verticalThumbnail: '/thumbnails/vertical/columbia-collection-still2.webp' },
 
   { slug: 'columbia-travel', title: 'COLUMBIA Travel Collection', category: 'commercial', category4: 'outdoor-brands', tag: 'Commercial',
     description: 'Content creation', youtubeId: 'E0hv_Tgnp1Q',
@@ -228,7 +228,7 @@ export const projects: Project[] = [
   { slug: 'reverse-concept-noam-yehudaei', title: 'Reverse Concept — Noam Esther Yehudaei', category: 'commercial', category4: 'commercials', tag: 'Artist Film',
     description: 'A short portrait of illustrator Noam Esther Yehudaei and Reverse Concept, the icons we grew up with, redrawn and made real.',
     youtubeId: 'SdIeNJwHtP8',
-    thumbnail: '/thumbnails/noam-reverse-concept.webp', alt: 'Noam Esther Yehudaei behind painted glass', selected: false,
+    thumbnail: '/thumbnails/noam-reverse-concept-studio.webp', alt: 'Noam Esther Yehudaei drawing in her studio, seen from above', selected: false,
     client: 'Noam Esther Yehudaei', role: 'Director, Cinematographer, Editor, Colorist.' },
 
   // ── Added 2026-11-25 ──
@@ -247,7 +247,7 @@ export const projects: Project[] = [
   { slug: 'columbia-peakfreak', title: 'PeakFreak Titanium OutDry', category: 'commercial', category4: 'outdoor-brands', tag: 'Commercial',
     description: 'Content creation for Columbia.', youtubeId: 'Yg7kmvIq_8w',
     thumbnail: '/thumbnails/columbia-peakfreak.jpg',
-    verticalThumbnail: '/thumbnails/vertical/columbia-peakfreak-still.webp', alt: 'Columbia PeakFreak Titanium OutDry', selected: false,
+    verticalThumbnail: '/thumbnails/vertical/columbia-peakfreak-still2.webp', alt: 'Columbia PeakFreak Titanium OutDry', selected: false,
     client: 'Columbia',
     vertical: true },
 
@@ -261,13 +261,15 @@ export const projects: Project[] = [
 
   { slug: 'almera-romantic-escape', title: 'A Romantic Escape', category: 'commercial', category4: 'hotels-resorts', tag: 'Commercial',
     description: 'Hospitality content for ALMERA.', youtubeId: 'IQ4jlJh9wxY',
-    thumbnail: '/thumbnails/almera-romantic-escape.jpg', alt: 'A romantic escape at ALMERA', selected: false,
+    thumbnail: '/thumbnails/almera-romantic-escape.jpg',
+    verticalThumbnail: '/thumbnails/vertical/almera-romantic-escape-still.webp', alt: 'A romantic escape at ALMERA', selected: false,
     client: 'ALMERA',
     vertical: true },
 
   { slug: 'almera-a-stay', title: 'A Stay at ALMERA', category: 'commercial', category4: 'hotels-resorts', tag: 'Commercial',
     description: 'Hospitality content for ALMERA.', youtubeId: 'KV_9q9Rmob8',
-    thumbnail: '/thumbnails/almera-a-stay.jpg', alt: 'A stay at ALMERA', selected: false,
+    thumbnail: '/thumbnails/almera-a-stay.jpg',
+    verticalThumbnail: '/thumbnails/vertical/almera-a-stay-still.webp', alt: 'A stay at ALMERA', selected: false,
     client: 'ALMERA',
     vertical: true },
 
@@ -287,13 +289,15 @@ export const projects: Project[] = [
   // Beluga → Other Work
   { slug: 'beluga-event', title: 'BELUGA Event', category: 'commercial', category4: 'commercials', tag: 'Commercial',
     description: 'Event content for Beluga.', youtubeId: 'yT2qBZuDF2E',
-    thumbnail: '/thumbnails/beluga-event.jpg', alt: 'Beluga event', selected: false,
+    thumbnail: '/thumbnails/beluga-event.jpg',
+    verticalThumbnail: '/thumbnails/vertical/beluga-event-still.webp', alt: 'Beluga event', selected: false,
     client: 'Beluga',
     vertical: true },
 
   { slug: 'beluga-vibe', title: 'BELUGA Vibe', category: 'commercial', category4: 'commercials', tag: 'Commercial',
     description: 'Content creation for Beluga.', youtubeId: '-iB0NTYowqE',
-    thumbnail: '/thumbnails/beluga-vibe.jpg', alt: 'Beluga vibe', selected: false,
+    thumbnail: '/thumbnails/beluga-vibe.jpg',
+    verticalThumbnail: '/thumbnails/vertical/beluga-vibe-still.webp', alt: 'Beluga vibe', selected: false,
     client: 'Beluga',
     vertical: true },
 
@@ -327,11 +331,11 @@ export const projects: Project[] = [
 
   { slug: 'dj-glasser-greece', title: 'DJ Glasser — Greece Aftermovie', category: 'commercial', category4: 'commercials', tag: 'Commercial',
     description: 'Aftermovie for DJ Glasser in Greece.', youtubeId: 'RtzD9AW-RsI',
-    thumbnail: '/thumbnails/dj-glasser-greece.jpg', alt: 'DJ Glasser Greece aftermovie', selected: false,
+    thumbnail: '/thumbnails/dj-glasser-greece-still.webp', alt: 'DJ Glasser Greece aftermovie', selected: false,
     client: 'Daniel Glasser' },
 
   { slug: 'ella-fitness-coach', title: 'ELLA — A Fitness Coach Short Film', category: 'commercial', category4: 'commercials', tag: 'Commercial',
     description: 'A short film about ELLA, a fitness coach.', youtubeId: 'oSXoyX-Uk-M',
-    thumbnail: '/thumbnails/ella-fitness-coach.jpg', alt: 'ELLA, a fitness coach', selected: false,
+    thumbnail: '/thumbnails/ella-fitness-coach-still.webp', alt: 'ELLA, a fitness coach', selected: false,
     client: 'ELLA' },
 ];
