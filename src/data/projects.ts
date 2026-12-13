@@ -300,19 +300,22 @@ export const projects: Project[] = [
   // Paulaner → Other Work
   { slug: 'paulaner-this-is-oktoberfest', title: 'This is Oktoberfest', category: 'commercial', category4: 'commercials', tag: 'Commercial',
     description: 'Content creation for Paulaner.', youtubeId: 'pJ-VS0JIk2I',
-    thumbnail: '/thumbnails/paulaner-this-is-oktoberfest.jpg', alt: 'Paulaner, This is Oktoberfest', selected: false,
+    thumbnail: '/thumbnails/paulaner-this-is-oktoberfest.jpg',
+    verticalThumbnail: '/thumbnails/vertical/paulaner-this-is-oktoberfest-still.webp', alt: 'Paulaner, This is Oktoberfest', selected: false,
     client: 'Paulaner',
     vertical: true },
 
   { slug: 'paulaner-oktoberfest-sound', title: 'Oktoberfest Sound', category: 'commercial', category4: 'commercials', tag: 'Commercial',
     description: 'Content creation for Paulaner.', youtubeId: '0YYIQikTxfE',
-    thumbnail: '/thumbnails/paulaner-oktoberfest-sound.jpg', alt: 'Paulaner Oktoberfest sound', selected: false,
+    thumbnail: '/thumbnails/paulaner-oktoberfest-sound.jpg',
+    verticalThumbnail: '/thumbnails/vertical/paulaner-oktoberfest-sound-still.webp', alt: 'Paulaner Oktoberfest sound', selected: false,
     client: 'Paulaner',
     vertical: true },
 
   { slug: 'paulaner-everywhere', title: 'Paulaner Everywhere', category: 'commercial', category4: 'commercials', tag: 'Commercial',
     description: 'Content creation for Paulaner.', youtubeId: 'JV5MoYmHfrg',
-    thumbnail: '/thumbnails/paulaner-everywhere.jpg', alt: 'Paulaner everywhere', selected: false,
+    thumbnail: '/thumbnails/paulaner-everywhere.jpg',
+    verticalThumbnail: '/thumbnails/vertical/paulaner-everywhere-still.webp', alt: 'Paulaner everywhere', selected: false,
     client: 'Paulaner',
     vertical: true },
 
