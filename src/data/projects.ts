@@ -283,7 +283,7 @@ export const projects: Project[] = [
   // FLYING → Travel Films
   { slug: 'flying-personal-brand', title: 'FLYING', category: 'travel', category4: 'travel-films', tag: 'Travel Film',
     description: 'A personal brand film.', youtubeId: '5HsGL4OWy28',
-    thumbnail: '/thumbnails/flying-personal-brand.jpg', alt: 'FLYING', selected: false,
+    thumbnail: '/thumbnails/flying-personal-brand-still.webp', alt: 'FLYING, a surfer at sunset above the sea', selected: false,
     client: 'Eliya Kapach' },
 
   // Beluga → Other Work
