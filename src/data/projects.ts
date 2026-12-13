@@ -225,6 +225,12 @@ export const projects: Project[] = [
     client: 'Daniel Glasser',
     vertical: true, verticalThumbnail: '/thumbnails/vertical/daniel-glasser-3.webp' },
 
+  { slug: 'reverse-concept-noam-yehudaei', title: 'Reverse Concept — Noam Esther Yehudaei', category: 'commercial', category4: 'commercials', tag: 'Artist Film',
+    description: 'A short portrait of illustrator Noam Esther Yehudaei and Reverse Concept, the icons we grew up with, redrawn and made real.',
+    youtubeId: 'SdIeNJwHtP8',
+    thumbnail: '/thumbnails/noam-reverse-concept.webp', alt: 'Noam Esther Yehudaei behind painted glass', selected: false,
+    client: 'Noam Esther Yehudaei', role: 'Director, Cinematographer, Editor, Colorist.' },
+
   // ── Added 2026-11-25 ──
   // Titles from the YouTube uploads. Thumbnails are YouTube's own frames
   // (Shorts scaled to 720 px wide); swap in chosen stills later. All kept out
